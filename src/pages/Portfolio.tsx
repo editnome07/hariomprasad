@@ -70,6 +70,7 @@ const Portfolio = () => {
         title={selectedProject?.title}
         description={selectedProject?.description}
         roles={selectedProject?.roles}
+        aspectRatio={selectedProject?.aspect}
       />
       <Footer />
     </div>

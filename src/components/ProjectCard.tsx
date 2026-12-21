@@ -75,7 +75,7 @@ const ProjectCard = ({
       )}
       style={{ animationDelay: `${Math.min(index * 100, 600)}ms` }}
     >
-      {hasThumbnail ? (
+      {hasThumbnail && (
         <img
           src={thumbnail}
           alt={title}
@@ -85,11 +85,13 @@ const ProjectCard = ({
             isHovered && isLocalVideo ? "opacity-0 scale-105" : "opacity-80 scale-100"
           )}
         />
-      ) : (
+      )}
+
+      {!hasThumbnail && !isLocalVideo && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-neutral-900 via-[#0d0d0d] to-neutral-950 text-white/30">
           <Film className="w-10 h-10 stroke-[1.5]" />
           <span className="text-xs uppercase tracking-[0.2em]">
-            {aspectRatio === "vertical" ? "9:16 Reel Placeholder" : "16:9 Long Form Placeholder"}
+            {aspectRatio === "vertical" ? "9:16 Reel" : "16:9 Long Form"}
           </span>
         </div>
       )}
@@ -97,14 +99,15 @@ const ProjectCard = ({
       {isLocalVideo && (
         <video
           ref={videoRef}
-          src={videoUrl}
+          src={`${encodeURI(videoUrl)}#t=0.5`}
+          preload="metadata"
           muted
           playsInline
           loop={false}
           onError={() => setVideoError(true)}
           className={cn(
             "absolute inset-0 w-full h-full object-cover transition-opacity duration-500",
-            isHovered ? "opacity-100" : "opacity-0"
+            hasThumbnail ? (isHovered ? "opacity-100" : "opacity-0") : "opacity-90 group-hover:opacity-100"
           )}
         />
       )}

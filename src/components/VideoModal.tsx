@@ -11,9 +11,10 @@ interface VideoModalProps {
   description?: string;
   category?: string;
   roles?: string[];
+  aspectRatio?: "vertical" | "horizontal";
 }
 
-const VideoModal = ({ isOpen, onClose, videoUrl, title, description, category, roles }: VideoModalProps) => {
+const VideoModal = ({ isOpen, onClose, videoUrl, title, description, category, roles, aspectRatio = "vertical" }: VideoModalProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoError, setVideoError] = useState(false);
 
@@ -46,7 +47,7 @@ const VideoModal = ({ isOpen, onClose, videoUrl, title, description, category, r
       <div className="relative w-full max-w-5xl h-full md:h-auto md:max-h-[90vh] bg-neutral-950 border-0 md:border md:border-white/10 rounded-none md:rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
         
         {/* Media Section */}
-        <div className="relative w-full md:w-[45%] bg-black flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 shrink-0 min-h-[40vh] overflow-hidden">
+        <div className={`relative w-full ${aspectRatio === "horizontal" ? "md:w-[62%]" : "md:w-[45%]"} bg-black flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 shrink-0 min-h-[40vh] overflow-hidden`}>
           <div className="absolute top-8 right-6 z-50 md:hidden">
             <button onClick={onClose} className="p-2 bg-black/50 rounded-full text-white backdrop-blur-md border border-white/10"><X size={24} /></button>
           </div>
@@ -54,7 +55,7 @@ const VideoModal = ({ isOpen, onClose, videoUrl, title, description, category, r
           {videoUrl && !videoError ? (
             <video 
               ref={videoRef}
-              src={videoUrl} 
+              src={encodeURI(videoUrl)} 
               className="h-full w-full object-contain" 
               controls 
               playsInline

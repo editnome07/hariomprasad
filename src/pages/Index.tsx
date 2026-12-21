@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Video, Layers, Palette, MonitorPlay, Wand2 } from "lucide-react";
+import { Mail, MonitorPlay, Wand2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroMonitor from "@/components/HeroMonitor";
@@ -14,11 +14,10 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const skillsList = [
-  { name: "Premiere Pro", icon: Video },
-  { name: "After Effects", icon: Layers },
-  { name: "DaVinci Resolve", icon: Palette },
-  { name: "Motion Graphics", icon: MonitorPlay },
-  { name: "Color Grading", icon: Wand2 },
+  { name: "Premiere Pro", logo: "/logos/premiere-pro.png", icon: null },
+  { name: "After Effects", logo: "/logos/after-effects.png", icon: null },
+  { name: "Motion Graphics", logo: null, icon: MonitorPlay },
+  { name: "Color Grading", logo: null, icon: Wand2 },
 ];
 
 const Index = () => {
@@ -88,16 +87,6 @@ const Index = () => {
                     className="w-9 h-9 object-contain relative z-10 group-hover:scale-110 transition-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#9999ff]/20 to-transparent pointer-events-none"></div>
-                </div>
-
-                {/* DaVinci Resolve */}
-                  <div className="w-14 h-14 rounded-2xl bg-[#1c1c1c]/80 backdrop-blur-md border border-border flex items-center justify-center shadow-lg relative overflow-hidden group">
-                  <img
-                    src="/logos/davinci-resolve.png"
-                    alt="DaVinci Resolve"
-                    className="w-9 h-9 object-contain relative z-10 group-hover:scale-110 transition-transform"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none"></div>
                 </div>
               </div>
             </div>
@@ -193,13 +182,17 @@ const Index = () => {
                  <h3 className="font-display text-lg text-foreground/90 font-medium mb-6">
                     Technical Expertise
                  </h3>
-                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                 <div className="grid grid-cols-2 gap-4">
                     {skillsList.map((skill) => (
                       <div 
                         key={skill.name} 
                         className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors shadow-sm"
                       >
-                        <skill.icon size={16} className="text-primary" />
+                        {skill.logo ? (
+                          <img src={skill.logo} alt={skill.name} className="w-5 h-5 object-contain shrink-0" />
+                        ) : (
+                          skill.icon && <skill.icon size={16} className="text-primary shrink-0" />
+                        )}
                         <span className="text-sm font-medium text-foreground/80">{skill.name}</span>
                       </div>
                     ))}
@@ -218,6 +211,7 @@ const Index = () => {
         title={selectedProject?.title}
         description={selectedProject?.description}
         roles={selectedProject?.roles}
+        aspectRatio={selectedProject?.aspect}
       />
       <StickyMobileCTA />
       <Footer />
