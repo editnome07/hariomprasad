@@ -1,0 +1,106 @@
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import PageMeta from "@/components/PageMeta";
+import { 
+  Video, 
+  Layers, 
+  Palette, 
+  MonitorPlay, 
+  Wand2,
+  Mail
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { MAIL_LINK } from "@/lib/contact";
+
+const skillsList = [
+  { name: "Premiere Pro", icon: Video },
+  { name: "After Effects", icon: Layers },
+  { name: "DaVinci Resolve", icon: Palette },
+  { name: "Motion Graphics", icon: MonitorPlay },
+  { name: "Color Grading", icon: Wand2 },
+];
+
+const About = () => {
+  return (
+    <div className="min-h-screen">
+      <PageMeta
+        title="About | Hariom - Video Editor Portfolio"
+        description="Learn about Hariom, a video editor specializing in Premiere Pro, After Effects, DaVinci Resolve, motion graphics, and color grading."
+      />
+      <Navbar />
+
+      <section className="pt-40 pb-24">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            
+            {/* Colorful Image Frame */}
+            <div className="relative opacity-0 animate-slide-in-right lg:order-2">
+              <div className="relative aspect-[4/5] max-w-md mx-auto">
+                <div className="absolute -inset-4 bg-primary/20 blur-2xl rounded-2xl" />
+                <div className="relative h-full rounded-2xl overflow-hidden border-4 border-primary/50 bg-card shadow-[0_0_40px_rgba(0,85,254,0.3)]">
+                  <img
+                    src="/assets/hariom.png"
+                    alt="Hariom - Professional video editor"
+                    className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-all duration-700 scale-105 hover:scale-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+                </div>
+              </div>
+            </div>
+
+            {/* Bio Content */}
+            <div className="animate-fade-in-up lg:order-1 space-y-10">
+              <div>
+                <h1 className="font-display text-5xl md:text-6xl font-medium leading-[1.1] mb-8 tracking-tight text-foreground">
+                  Hi I am <br />
+                  <span className="editorial-highlight">Hariom.</span>
+                </h1>
+                
+                <div className="space-y-6 text-foreground/70 text-lg leading-relaxed font-light">
+                  <p>
+                    With over a year and a half in the professional field, I help brands and creators transform raw footage into high-impact visual stories. 
+                  </p>
+                  <p>
+                    I don't just edit to make things look good — I edit to make people feel something. From complex UI SaaS explanations to deep cinematic documentaries, I focus on crafting content that boosts retention, engagement, and overall brand prestige.
+                  </p>
+                </div>
+              </div>
+
+              {/* Skills Grid */}
+              <div className="pt-8 border-t border-border">
+                 <h3 className="font-display text-lg text-foreground/90 font-medium mb-6">
+                    Technical Expertise
+                 </h3>
+                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {skillsList.map((skill) => (
+                      <div 
+                        key={skill.name} 
+                        className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors shadow-sm"
+                      >
+                        <skill.icon size={16} className="text-primary" />
+                        <span className="text-sm font-medium text-foreground/80">{skill.name}</span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <a href={MAIL_LINK}>
+                  <Button className="rounded-lg px-8 py-6 bg-primary text-primary-foreground hover:bg-primary/90 font-medium text-base transition-all gap-2">
+                    <Mail size={18} />
+                    <span>Mail Me</span>
+                  </Button>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default About;

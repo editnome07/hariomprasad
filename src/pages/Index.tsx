@@ -1,0 +1,228 @@
+import { useState } from "react";
+import { Mail, Video, Layers, Palette, MonitorPlay, Wand2 } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import HeroMonitor from "@/components/HeroMonitor";
+import ProjectCard from "@/components/ProjectCard";
+import VideoModal from "@/components/VideoModal";
+import PageMeta from "@/components/PageMeta";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
+import { Button } from "@/components/ui/button";
+import { projects, ProjectItem } from "@/data/projects";
+import { MAIL_LINK } from "@/lib/contact";
+import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+const skillsList = [
+  { name: "Premiere Pro", icon: Video },
+  { name: "After Effects", icon: Layers },
+  { name: "DaVinci Resolve", icon: Palette },
+  { name: "Motion Graphics", icon: MonitorPlay },
+  { name: "Color Grading", icon: Wand2 },
+];
+
+const Index = () => {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  return (
+    <div className="min-h-screen">
+      <PageMeta
+        title="Hariom | Video Editor Portfolio"
+        description="Portfolio of Hariom — crafting high-retention reels, long-form YouTube edits, motion graphics, and color grading."
+      />
+      <Navbar />
+
+      {/* --- HERO SECTION --- */}
+      <section id="home" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <div className="container mx-auto px-6 max-w-7xl relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+            
+            {/* Left Column */}
+            <div className="w-full lg:w-[55%] space-y-8 mt-10 lg:mt-0 relative z-20">
+              
+              {/* Headline */}
+              <h1 className="font-display text-5xl sm:text-7xl lg:text-[5rem] font-medium leading-[1.05] tracking-tight text-foreground opacity-0 animate-fade-in-up animation-delay-700">
+                Video Editor.
+              </h1>
+              
+              {/* Subtitle */}
+              <p className="text-lg text-foreground/60 max-w-md leading-relaxed opacity-0 animate-fade-in animation-delay-1000">
+                Aspiring Video Editor building my craft through passion projects and fresh ideas. Explore my early work — and what's next.
+              </p>
+              
+              {/* CTA */}
+              <div className="pt-2 flex flex-wrap items-center gap-3 opacity-0 animate-fade-in animation-delay-1000">
+                <a href={MAIL_LINK} onClick={() => trackEvent("hero_mail_click")}>
+                  <Button className="rounded-lg px-6 py-6 bg-primary text-primary-foreground hover:bg-primary/90 font-medium text-base shadow-[0_0_20px_rgba(0,85,254,0.3)] transition-all gap-2">
+                    <Mail size={18} />
+                    <span>Mail Me</span>
+                  </Button>
+                </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" })}
+                  className="rounded-lg px-6 py-6 font-medium text-base"
+                >
+                  Explore Projects
+                </Button>
+              </div>
+
+              {/* Software Icons Row */}
+              <div className="flex items-center gap-4 pt-10 opacity-0 animate-fade-in animation-delay-1000">
+                {/* Premiere Pro */}
+                <div className="w-14 h-14 rounded-2xl bg-[#000028]/80 backdrop-blur-md border border-border flex items-center justify-center shadow-lg relative overflow-hidden group">
+                  <img
+                    src="/logos/premiere-pro.png"
+                    alt="Adobe Premiere Pro"
+                    className="w-9 h-9 object-contain relative z-10 group-hover:scale-110 transition-transform"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#9999ff]/20 to-transparent pointer-events-none"></div>
+                </div>
+
+                {/* After Effects */}
+                <div className="w-14 h-14 rounded-2xl bg-[#000028]/80 backdrop-blur-md border border-border flex items-center justify-center shadow-lg relative overflow-hidden group">
+                  <img
+                    src="/logos/after-effects.png"
+                    alt="Adobe After Effects"
+                    className="w-9 h-9 object-contain relative z-10 group-hover:scale-110 transition-transform"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#9999ff]/20 to-transparent pointer-events-none"></div>
+                </div>
+
+                {/* DaVinci Resolve */}
+                  <div className="w-14 h-14 rounded-2xl bg-[#1c1c1c]/80 backdrop-blur-md border border-border flex items-center justify-center shadow-lg relative overflow-hidden group">
+                  <img
+                    src="/logos/davinci-resolve.png"
+                    alt="DaVinci Resolve"
+                    className="w-9 h-9 object-contain relative z-10 group-hover:scale-110 transition-transform"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent pointer-events-none"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Media Box & Crosshairs */}
+            <div className="w-full lg:w-[45%] relative opacity-0 animate-slide-in-right animation-delay-700">
+              <div className="relative w-full aspect-video max-w-2xl ml-auto">
+                
+                {/* Thin Crosshair Lines */}
+                <div className="absolute top-0 left-12 w-[150%] h-[1px] bg-border -translate-x-full hidden md:block"></div>
+                <div className="absolute top-12 left-0 w-[1px] h-[150%] bg-border -translate-y-full hidden md:block"></div>
+                
+                {/* Program Monitor Frame */}
+                <HeroMonitor />
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* --- PROJECTS SECTION --- */}
+      <section id="portfolio" className="py-32 relative z-10 border-t border-border bg-background/50 backdrop-blur-md">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="mb-16 text-center md:text-left">
+            <h2 className="font-display text-4xl md:text-5xl font-medium mb-4">Projects</h2>
+            <p className="text-foreground/50 text-lg">Selected reels and long-form video edits.</p>
+          </div>
+
+          {/* 8-Video Grid: 4 Reels (9:16) + 4 Long Form (16:9) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                className={cn(
+                  "w-full",
+                  project.aspect === "horizontal" ? "sm:col-span-2 lg:col-span-2" : "col-span-1"
+                )}
+              >
+                <ProjectCard
+                  title={project.title}
+                  videoUrl={project.videoUrl}
+                  thumbnail={project.thumbnail}
+                  aspectRatio={project.aspect}
+                  onClick={() => setSelectedProject(project)}
+                  index={index}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- ABOUT SECTION --- */}
+      <section id="about" className="py-32 relative z-10 border-t border-border bg-secondary/30">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            
+            {/* Colorful Image Frame */}
+            
+              <div className="relative lg:order-2">
+                <div className="relative aspect-[4/5] max-w-md mx-auto">
+                  <img
+                    src="/assets/hariom.png"
+                    alt="Hariom - Professional video editor"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+
+            {/* Bio Content */}
+            <div className="lg:order-1 space-y-10">
+              <div>
+                <h2 className="font-display text-4xl md:text-5xl font-medium leading-[1.1] mb-8 tracking-tight text-foreground">
+                  Hi I am <br />
+                  <span className="editorial-highlight">Hariom.</span>
+                </h2>
+                
+                <div className="space-y-6 text-foreground/70 text-lg leading-relaxed font-light">
+                  <p>
+                    With over a year and a half in the professional field, I help brands and creators transform raw footage into high-impact visual stories. 
+                  </p>
+                  <p>
+                    I don't just edit to make things look good — I edit to make people feel something. From complex UI SaaS explanations to deep cinematic documentaries, I focus on crafting content that boosts retention, engagement, and overall brand prestige.
+                  </p>
+                </div>
+              </div>
+
+              {/* Skills Grid */}
+              <div className="pt-8 border-t border-border">
+                 <h3 className="font-display text-lg text-foreground/90 font-medium mb-6">
+                    Technical Expertise
+                 </h3>
+                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {skillsList.map((skill) => (
+                      <div 
+                        key={skill.name} 
+                        className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors shadow-sm"
+                      >
+                        <skill.icon size={16} className="text-primary" />
+                        <span className="text-sm font-medium text-foreground/80">{skill.name}</span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <VideoModal
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+        videoUrl={selectedProject?.videoUrl}
+        title={selectedProject?.title}
+        description={selectedProject?.description}
+        roles={selectedProject?.roles}
+      />
+      <StickyMobileCTA />
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
