@@ -46,19 +46,28 @@ const About = () => {
 
             {/* Bio Content */}
             <div className="animate-fade-in-up lg:order-1 space-y-10">
-              <div>
+              <div className="max-w-[58ch]">
                 <h1 className="font-display text-5xl md:text-6xl font-medium leading-[1.1] mb-8 tracking-tight text-foreground">
-                  Hi I am <br />
+                  Hi, I am <br />
                   <span className="editorial-highlight">Hariom.</span>
                 </h1>
-                
-                <div className="space-y-6 text-foreground/70 text-lg leading-relaxed font-light">
-                  <p>
-                    With over a year and a half in the professional field, I help brands and creators transform raw footage into high-impact visual stories. 
+
+                <div className="space-y-6">
+                  <p className="text-xl sm:text-[1.35rem] text-foreground font-normal leading-snug tracking-tight border-l-2 border-primary pl-5">
+                    I edit so people feel something, not just so it looks good.
                   </p>
-                  <p>
-                    I don't just edit to make things look good — I edit to make people feel something. From complex UI SaaS explanations to deep cinematic documentaries, I focus on crafting content that boosts retention, engagement, and overall brand prestige.
-                  </p>
+
+                  <div className="space-y-4 text-foreground/75 text-base sm:text-[1.0625rem] leading-[1.75]">
+                    <p>
+                      I’m a video editor with a year and a half of professional experience, working with creators and brands on talking-head videos: YouTube, reels, and educational content where one person speaks to the camera.
+                    </p>
+                    <p>
+                      When a video is one person talking, the edit is the show. I tighten the delivery, shape the pacing, and add just enough visuals to keep the eye moving, so the message lands and people stay to the end.
+                    </p>
+                    <p>
+                      Before editing, I designed hospitality spaces. It still shapes how I cut: I think about flow, framing, and where the viewer’s eye goes next.
+                    </p>
+                  </div>
                 </div>
               </div>
 
